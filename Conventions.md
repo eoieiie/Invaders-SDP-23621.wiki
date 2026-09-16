@@ -62,6 +62,9 @@ Checkboxes can be ticked after the PR is open — click them in the description.
 ## Review — Pn rule
 Start every comment with a priority tag so the author knows what is required.
 
+**Copilot review** runs on every PR. Treat it like any other reviewer: fix what is right, ignore what is wrong.
+Never click **Apply Suggestion** or **Fix with Copilot** — that commit gets a Copilot co-author line. Fix locally, commit with our format, push.
+
 | Tag | Meaning | Reviewer action |
 |---|---|---|
 | **P1** | Must fix — breaks behaviour or a rule | Request changes |
