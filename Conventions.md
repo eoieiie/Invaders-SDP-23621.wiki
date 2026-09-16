@@ -27,6 +27,37 @@ Types: `feat` `fix` `refactor` `docs` `test` `ci` `chore` `style`
 - Merge latest `main` into your branch before asking for review. PRs with conflicts are not reviewed
 - Request 1–2 reviewers, not everyone
 - Squash and merge → delete branch
+- **Upstream PR title:** `type(requirement): subject` — e.g. `feat(main-menu): menu item list and screen shells`. Nine teams share one PR list; the scope says whose it is
+- **Upstream PR body:** template as usual. If it needs another team's PR first, first line is `Depends on: <upstream PR #>`
+
+The template appears automatically when you open a PR on our fork. Fill what applies, delete what doesn't. A finished one looks like this:
+
+```
+docs: add upstream PR title and dependency rule        ← title
+
+## What
+Add the upstream PR title and dependency rule to CONTRIBUTING and the PR template checklist.
+
+## Why
+Nine teams share one upstream PR list. A `type(requirement):` title shows which team a PR belongs to.
+
+## Changes
+- `CONTRIBUTING.md`: one line under Pull requests
+- `.github/pull_request_template.md`: one checklist item
+
+## How to test
+Docs only. Open the files and read the added lines.
+
+## Checklist
+- [x] Branch is `<team>/<feature>` and based on latest `main`
+- [x] One feature per PR, under ~400 changed lines
+- [x] CI is green
+- [ ] Touches `DrawManager` / `Core` / `GameScreen`? → explained above   ← n/a, leave unchecked
+- [ ] I ran the game after my change                                     ← n/a
+```
+
+For a code PR, **How to test** is what to press to see the change, and **Screenshots** is required.
+Checkboxes can be ticked after the PR is open — click them in the description.
 
 ## Review — Pn rule
 Start every comment with a priority tag so the author knows what is required.
