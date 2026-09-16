@@ -53,6 +53,7 @@ git checkout hello-world/feature-name && git merge main
 1. Yongtae: fork page → "Sync fork" → pull latest upstream
 2. If conflicts: resolve in the fork, run the game to confirm
 3. The feature owner (not Yongtae) opens PR: fork main → upstream main
+   Title `type(requirement): subject`, e.g. `feat(main-menu): ...`. Body: `Depends on: #N` first if needed
 4. One access holder from another team approves
 5. Yongtae squash-merges
 6. If other teams need it, post one line in the leaders channel
