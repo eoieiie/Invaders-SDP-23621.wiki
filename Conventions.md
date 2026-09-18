@@ -30,7 +30,7 @@ Types: `feat` `fix` `refactor` `docs` `test` `ci` `chore` `style`
 - **Upstream PR title:** `type(requirement): subject` — e.g. `feat(main-menu): menu item list and screen shells`. Nine teams share one PR list; the scope says whose it is
 - **Upstream PR body:** template as usual. If it needs another team's PR first, first line is `Depends on: <upstream PR #>`
 
-The template appears automatically when you open a PR on our fork. Fill what applies, delete what doesn't. A finished one looks like this:
+The template appears automatically when you open a PR on our fork. Fill what applies, delete what doesn't — **except the Checklist, which always stays.** A finished one looks like this:
 
 ```
 docs: add upstream PR title and dependency rule        ← title
