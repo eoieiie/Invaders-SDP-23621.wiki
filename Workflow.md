@@ -3,7 +3,7 @@
 ## Terms
 
 | Term | Meaning |
-|---|---|
+|—|—|
 | **upstream** | `oh-gnues/Invaders-SDP-23621`. The real game where all 9 teams merge. We never edit it directly |
 | **fork** | `eoieiie/Invaders-SDP-23621`. Our team's copy of upstream. Our workspace |
 | **branch** | A line of work for one feature. Deleted when done |
@@ -23,7 +23,7 @@ feature branches              ← one per person, one per feature
 ## Who can do what
 
 | | fork | upstream |
-|---|---|---|
+|—|—|—|
 | push | all 9 members | nobody (Yongtae only presses merge) |
 | open PR | all 9 members | all 9 members (no permission needed) |
 | approve | all 9 members | the 9 access holders |
@@ -52,10 +52,11 @@ git checkout hello-world/feature-name && git merge main
 ```
 1. Yongtae: fork page → "Sync fork" → pull latest upstream
 2. If conflicts: resolve in the fork, run the game to confirm
-3. The feature owner (not Yongtae) opens PR: fork main → upstream main
-   Title `type(requirement): subject`, e.g. `feat(main-menu): ...`. Body: `Depends on: #N` first if needed
+3. The feature owner or Yongtae opens PR: fork main → upstream main
+   Title `type(requirement): subject`, e.g. `feat(main-menu): …`. Body: `Depends on: #N` first if needed
+   First upstream PR from a person? CI shows "workflow awaiting approval" — Yongtae clicks **Approve and run**. Automatic after that
 4. One access holder from another team approves
-5. Yongtae squash-merges
+5. Yongtae merges with **Create a merge commit** — not squash. A fork-main PR carries several people's commits; squash would collapse them under one name
 6. If other teams need it, post one line in the leaders channel
 ```
 
