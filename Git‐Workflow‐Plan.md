@@ -5,7 +5,7 @@ Members: Byeongjoo Hwang, Junwoo Kang, Yongtae Kim, Jaeone Park, Taehyun Bak, My
 
 This is the workflow we have been using since 15 September, and it is already version two. Every rule below has been used on real pull requests. The numbers point to them on our fork `eoieiie/Invaders-SDP-23621` or on the course repository `oh-gnues/Invaders-SDP-23621`.
 
-This document is not final. We change it when something in practice shows a rule is wrong. Seven rules changed in the first week alone, and section 7 lists each one with the pull request that caused it. Section 8 lists what we left open on purpose and what will make us revisit it. Anyone on the team can propose a change in our Slack channel, we decide it at the Tuesday sprint planning, and the file is edited the same day.
+This document is not final. We change it when something in practice shows a rule is wrong. We made seven rule decisions in the first week alone, and section 7 lists each one with the pull request or thread behind it. Section 8 lists what we left open on purpose and what will make us revisit it. Anyone on the team can propose a change in our Slack channel, we decide it at the Tuesday sprint planning, and the file is edited the same day.
 
 ## 1. Selected Git Workflow and Rationale
 
@@ -40,7 +40,6 @@ What each choice costs us, and what we do about it:
 | A fork per team | The team reviews before anything reaches the shared repository, and nine people can push without waiting for permission. | The fork falls behind the course repository between syncs, so conflicts with other teams appear late. | The access holder syncs after every merge, and the author merges `main` into the branch right before opening a pull request. |
 | Short branches, no `develop` | A branch lives a day or two, so conflicts stay small and one merge is one feature. | There is no staging area. Whatever reaches our `main` is what goes upstream. | Branch protection, one required approval and a compile check are the staging area. |
 | Squash inside the fork, merge commit upstream | One commit per feature in the fork, and each author's commit survives upstream. | Two merge methods to remember. | Only the access holder merges upstream, so only one person needs to remember the second one. |
-| CI on every pull request | A compile error is caught before a reviewer opens the diff, and the log says which commit broke it. | The first pull request from each new contributor waits for someone to approve the workflow run. | The access holder approves it. It is automatic after that person's first pull request. |
 
 On top of this we run one-week sprints: plan on Tuesday, a three-line update on Slack each day, review on Friday.
 
@@ -81,7 +80,9 @@ From our own history: `feat: add menu framework for the title screen` (#6), `fix
 
 A commit template is in the repository as `.gitmessage.txt`, and each member runs `git config commit.template .gitmessage.txt` once. The author of a commit is the person whose name is on it.
 
-Because we squash, the pull request title becomes the commit that lands on `main`, so it follows the same format: `type: subject`, imperative, no full stop, under 50 characters. Two of ours went over before we noticed, #12 at 61 characters and #23 at 68.
+Because we squash, the pull request title becomes the commit that lands on `main`, so it follows the same format: `type: subject`, imperative, no full stop, under 50 characters. One of ours went over before we noticed, #12 at 61 characters.
+
+Pull requests to the course repository add our scope, `feat(main-menu): ...`, so the other eight teams can tell at a glance which team a pull request comes from.
 
 ## 4. Pull Request and Code Review Rules
 
@@ -103,16 +104,16 @@ Because we squash, the pull request title becomes the commit that lands on `main
 
 **To merge into our fork's `main`:** at least one approving review, CI green, and no conflicts with `main`. Branch protection enforces the review and blocks force-push, so pushing straight to `main` is not possible.
 
-**To merge into the course repository:** another team's access holder reviews it and merges it. Nobody on our team merges our own work there, including our access holder. Our side of it is opening the pull request, posting the link in the leaders' channel, and answering whatever the reviewer asks. Self-merge by the author was allowed by the instructor on the first day only.
+**To merge into the course repository:** another team's access holder reviews it and merges it. Nobody on our team merges our own work there, including our access holder. Our side of it is opening the pull request, posting the link in the leaders' channel, and answering whatever the reviewer asks. Self-merge by the author was allowed by the instructor on the first day only. The one standing exception is our team README: a README change can be merged by our access holder without waiting for another team, which is what happened with upstream #59. Everything else, code and documents alike, waits for another team.
 
-**Pushing directly to `main`** is not allowed in either repository, for anyone, the team leader included. Every change goes through a pull request. The one exception is that a README or team document change the team already agreed on in a meeting can be merged without waiting for another team's approval, which is what happened with upstream #59.
+**Pushing directly to `main`** is not allowed in either repository, for anyone, the team leader included. Every change goes through a pull request.
 
 ## 5. Merge Strategy
 
 | Where | Method | Why |
 |---|---|---|
 | feature branch into fork `main` | **Squash and merge** | One feature becomes one commit under the author's name. The history reads as a list of features, and one revert undoes one whole feature. Nobody has to keep their work-in-progress commits tidy. |
-| fork `main` into the course repository | **Merge commit**, never squash | An upstream pull request can carry commits from several people. Squashing would turn them into one commit under whoever opened the pull request, and everyone else's work would disappear from the history. |
+| `to-upstream/<feature>` into the course repository | **Merge commit**, never squash | An upstream pull request can carry commits from several people. Squashing would turn them into one commit under whoever opened the pull request, and everyone else's work would disappear from the history. |
 | keeping a branch up to date | **Merge `main` into the branch**, not rebase | Rebase rewrites commits that are already pushed and needs force-push. It is blocked on `main`, and we avoid it on feature branches too because someone else's local copy breaks when history moves under them. Merging is safer for people who are new to git, and the squash at the end cleans up the extra merge commits anyway. |
 
 **Conflicts.** The author of the branch resolves them, on their own machine: merge the latest `main` into the branch, fix the marked lines, compile, run the game, push. Reviewers do not review a pull request that has conflicts. Our most common one is two people adding a `case` to the same `switch` in `Core.java`. It happened first between #8 and #9, then again between #8 and #11, and the rule is to keep both, in numeric order. For a conflict with another team's change, the access holder syncs the fork first, the author resolves it on the fork, and only then does the upstream pull request go up or get updated.
