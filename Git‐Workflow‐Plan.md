@@ -20,10 +20,10 @@ We chose it for these reasons:
 | Question | Our situation | What we decided |
 |---|---|---|
 | Who can write to the project? | Nine teams share one repository, and each team has only one member with write access. | Work in a fork. All nine of us can push there, so nobody waits on one person to get started. |
-| How fast do changes need to integrate? | Most of us had never opened a pull request before this course, and our features are small. A screen is under 100 lines. | Branches live one or two days, one or two people review each pull request, and a CI job compiles every pull request. |
+| How fast do changes need to integrate? | Most of us had never opened a pull request before this course, and our features are small. A screen shell is around 60 lines, and the settings screen, which has the most in it, is about 120. | Branches live one or two days, one or two people review each pull request, and a CI job compiles every pull request. |
 | How does the project release? | There is no version to release. The game in the course repository is the product and it changes whenever a team merges. | Release from the development line. No release branches. |
 | Which versions need maintenance? | Only the current one. Nothing older is kept. | No maintenance branches. A fix is just another pull request. |
-| Who owns integration? | Every other team's screen is opened from our main menu, so a mistake here shows up everywhere. | Two reviewers inside the team, and one access holder who owns every merge into the course repository and keeps the fork in sync. |
+| Who owns integration? | Every other team's screen is opened from our main menu, so a mistake here shows up everywhere. | Two reviewers inside the team. One access holder opens every pull request to the course repository and keeps the fork in sync, but another team merges it. |
 
 What we did not choose:
 
@@ -51,7 +51,7 @@ On top of this we run one-week sprints: plan on Tuesday, a three-line update on 
 | `main` | course repository | The game. Nine teams' finished work | already exists | — | never |
 | `main` | our fork | The course repository plus our finished, reviewed work | already exists | course repository `main` | never |
 | `hello-world/<feature>` | our fork | One feature by one person | when the task starts, from the latest fork `main` | fork `main` | right after the merge, automatically |
-| `to-upstream/<feature>` | our fork | A snapshot of one feature, used only as the source of an upstream pull request | by the access holder, at that feature's squash commit | course repository `main` | after that pull request merges |
+| `to-upstream/<feature>` | our fork | A snapshot of one feature, used only as the source of an upstream pull request | by the access holder, at that feature's squash commit | course repository `main` | by hand, once that pull request is merged |
 
 Rules:
 
@@ -81,6 +81,8 @@ From our own history: `feat: add menu framework for the title screen` (#6), `fix
 
 A commit template is in the repository as `.gitmessage.txt`, and each member runs `git config commit.template .gitmessage.txt` once. The author of a commit is the person whose name is on it.
 
+Because we squash, the pull request title becomes the commit that lands on `main`, so it follows the same format: `type: subject`, imperative, no full stop, under 50 characters. Two of ours went over before we noticed, #12 at 61 characters and #23 at 68.
+
 ## 4. Pull Request and Code Review Rules
 
 **When to open one.** As soon as the feature works from start to finish at its smallest useful size, for example the menu item opens the screen and ESC comes back. Not when it is polished, since that is what the review is for. One feature per pull request, and under about 400 changed lines. If it touches a file every team uses, `Core`, `DrawManager` or `GameScreen`, say so in the description.
@@ -101,9 +103,9 @@ A commit template is in the repository as `.gitmessage.txt`, and each member run
 
 **To merge into our fork's `main`:** at least one approving review, CI green, and no conflicts with `main`. Branch protection enforces the review and blocks force-push, so pushing straight to `main` is not possible.
 
-**To merge into the course repository:** one approving review from another team's access holder, then our access holder merges. Self-merge was allowed by the instructor on the first day only.
+**To merge into the course repository:** another team's access holder reviews it and merges it. Nobody on our team merges our own work there, including our access holder. Our side of it is opening the pull request, posting the link in the leaders' channel, and answering whatever the reviewer asks. Self-merge by the author was allowed by the instructor on the first day only.
 
-**Pushing directly to `main`** is not allowed in either repository, for anyone, the team leader included. The one exception is a README or team document change that the team already agreed on in a meeting, which the access holder may merge without waiting for a second approval.
+**Pushing directly to `main`** is not allowed in either repository, for anyone, the team leader included. Every change goes through a pull request. The one exception is that a README or team document change the team already agreed on in a meeting can be merged without waiting for another team's approval, which is what happened with upstream #59.
 
 ## 5. Merge Strategy
 
@@ -111,9 +113,9 @@ A commit template is in the repository as `.gitmessage.txt`, and each member run
 |---|---|---|
 | feature branch into fork `main` | **Squash and merge** | One feature becomes one commit under the author's name. The history reads as a list of features, and one revert undoes one whole feature. Nobody has to keep their work-in-progress commits tidy. |
 | fork `main` into the course repository | **Merge commit**, never squash | An upstream pull request can carry commits from several people. Squashing would turn them into one commit under whoever opened the pull request, and everyone else's work would disappear from the history. |
-| keeping a branch up to date | **Merge `main` into the branch**, not rebase | Rebase rewrites commits that are already pushed and needs force-push, which we have turned off. Merging is safer for people who are new to git, and the squash at the end cleans up the extra merge commits anyway. |
+| keeping a branch up to date | **Merge `main` into the branch**, not rebase | Rebase rewrites commits that are already pushed and needs force-push. It is blocked on `main`, and we avoid it on feature branches too because someone else's local copy breaks when history moves under them. Merging is safer for people who are new to git, and the squash at the end cleans up the extra merge commits anyway. |
 
-**Conflicts.** The author of the branch resolves them, on their own machine: merge the latest `main` into the branch, fix the marked lines, compile, run the game, push. Reviewers do not review a pull request that has conflicts. Our most common one is two people adding a `case` to the same `switch` in `Core.java`, which happened between #11 and #8, and the rule there is to keep both, in numeric order. For a conflict with another team's change, the access holder syncs the fork first, the author resolves it on the fork, and only then does the upstream pull request go up or get updated.
+**Conflicts.** The author of the branch resolves them, on their own machine: merge the latest `main` into the branch, fix the marked lines, compile, run the game, push. Reviewers do not review a pull request that has conflicts. Our most common one is two people adding a `case` to the same `switch` in `Core.java`. It happened first between #8 and #9, then again between #8 and #11, and the rule is to keep both, in numeric order. For a conflict with another team's change, the access holder syncs the fork first, the author resolves it on the fork, and only then does the upstream pull request go up or get updated.
 
 ## 6. Overall Development Workflow
 
@@ -125,7 +127,7 @@ A commit template is in the repository as `.gitmessage.txt`, and each member run
 6. A reviewer runs the test steps and reads the code, with P tags on the comments. The author fixes and pushes. New commits clear the old approvals, so the reviewer approves again.
 7. With one approval and green CI, squash and merge. The branch is deleted automatically.
 8. The access holder cuts `to-upstream/<feature>` at that squash commit and opens a pull request against the **course repository's** `main`, titled `feat(main-menu): ...`, with `Depends on: #N` on the first line if it builds on an earlier upstream pull request. The team leader posts the link in the leaders' channel.
-9. Another team's access holder approves. Ours merges with a merge commit, then presses Sync fork so our `main` matches the course repository again.
+9. Another team's access holder reviews it and merges it with a merge commit. We do not merge our own work there. Once it is in, our access holder presses Sync fork so our `main` matches the course repository again, and deletes the `to-upstream/<feature>` branch.
 
 ```mermaid
 flowchart TB
@@ -158,8 +160,8 @@ flowchart TB
     subgraph L3["3. Course repository, oh-gnues/Invaders-SDP-23621"]
         direction TB
         PR2["Pull request to its main<br/>title feat(main-menu): ...<br/>Depends on: #N if it builds on another"]:::up
-        G2{"Approved by<br/>another team?"}:::gate
-        M2["MERGE COMMIT<br/>every author's commit is kept"]:::up
+        G2{"Reviewed and merged<br/>by another team?"}:::gate
+        M2["MERGE COMMIT by that team<br/>every author's commit is kept"]:::up
         SYNC["Sync fork<br/>our main matches again"]:::up
         PR2 --> G2
         G2 -- not yet --> PR2
@@ -171,7 +173,7 @@ flowchart TB
     SYNC -.-> T
 ```
 
-Reading it: each block is one layer, and fewer people can write as you go down. All nine of us work in layer 1 and can merge in layer 2 after one approval. Only the access holder touches layer 3, and only after another team approves. The merge method changes between layers on purpose, squash inside the fork so a feature is one commit, merge commit upstream so each author's commit survives.
+Reading it: each block is one layer, and fewer people can write as you go down. All nine of us work in layer 1 and can merge in layer 2 after one approval. Only the access holder opens pull requests in layer 3, and another team merges them. The merge method changes between layers on purpose, squash inside the fork so a feature is one commit, merge commit upstream so each author's commit survives.
 
 The same thing as text, in case the diagram does not render:
 
@@ -182,7 +184,7 @@ The same thing as text, in case the diagram does not render:
                     |                              ^                          |
                     +-> 1 approval + CI green + no conflicts -> SQUASH merge -> to-upstream/<feature>
                                                                               |
-[3. upstream] pull request to course repo -> another team approves -> MERGE COMMIT -> Sync fork -> back to [1]
+[3. upstream] pull request to course repo -> another team reviews and merges -> Sync fork -> back to [1]
 ```
 
 ## 7. What changed in the first week, and why
@@ -221,4 +223,4 @@ Things we decided not to settle yet, and what will make us come back to them.
 - A bug that is not part of any team's requirement is reported as an Issue on the course repository by whoever finds it, like upstream #21, and fixed by the team that owns the file.
 - Copilot review comments are treated like any other reviewer's. Fix what is right locally and commit it yourself, rather than using the Apply suggestion button, which adds a second author to the commit.
 - Return codes for new screens come from one table kept by the framework owner, not chosen individually. See fork #6.
-- Our documentation is in the fork's wiki: Setup, Workflow, Conventions, Sprint, Meetings. This plan is also kept in the repository at `teams/HelloWorld-Git-Workflow.md` so it travels with the code.
+- Where our documents live. This plan is in our fork at `teams/HelloWorld-Git-Workflow.md`, next to our requirements document `teams/HelloWorld.md`, so it travels with the code and goes to the course repository with the rest. The wiki at [github.com/eoieiie/Invaders-SDP-23621/wiki](https://github.com/eoieiie/Invaders-SDP-23621/wiki) holds the pages we read while working: Setup for getting the game running, Workflow, Conventions, Sprint, and Meetings for what we decided each week. The wiki is the working copy we edit first, and this file is the version that is reviewed and merged.
