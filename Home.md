@@ -10,6 +10,7 @@ Process: one-week sprints (Scrum-lite) · GitHub Flow · fork & pull. See [[Spri
 
 ## Recently changed
 
+- The pixel font is now in the repository. Nothing to download
 - Approved PRs now merge themselves (auto-merge)
 - CI now checks that the game actually starts
 - A bot reminds reviewers after 6 hours

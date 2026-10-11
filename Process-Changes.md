@@ -8,6 +8,12 @@ The other pages only show the current rules. This page is where the history live
 
 ## 11 October
 
+### The font is in the repository
+- **Before:** `res/font.ttf` was gitignored for licence reasons. Everyone had to get it from Slack, and anyone who didn't, including CI and the jar, had no font at all.
+- **Now:** Silkscreen, an openly licensed pixel font, is committed under `res/silkscreen/`. A fresh clone, CI and the released jar all have it.
+- **Why:** the missing font caused the crash in #60, and every team was hitting some version of it. Fixing it in our fork alone would have left the other eight teams with the same problem, so we proposed in the leaders' channel to switch to a font that can be committed, and asked that the file itself be committed and the ignore rule lifted, since that is the part that fixes it for everyone. The Visual Effects team implemented it.
+- **See:** #60, #61, upstream #136, #68
+
 ### Approved pull requests merge themselves
 - **Before:** after approval, the author had to come back and press merge.
 - **Now:** auto-merge. Click Enable auto-merge when you open the PR.

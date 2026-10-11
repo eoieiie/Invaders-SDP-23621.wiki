@@ -14,10 +14,9 @@ git remote add upstream https://github.com/oh-gnues/Invaders-SDP-23621.git
 git config commit.template .gitmessage.txt
 ```
 
-## 3. Font (important)
-`res/font.ttf` is not in git (license). Without it the game still runs, but text is drawn in a plain default font instead of the pixel font.
-Get `font.ttf` from the pinned message in our Slack channel and put it in `res/`.
-Do not commit it — `.gitignore` already blocks it.
+## 3. Font
+Nothing to do. The game font, Silkscreen, is in the repository under `res/silkscreen/` with its open licence, so a fresh clone already has it.
+If you still have an old `res/font.ttf` from before, you can delete it. It is no longer used.
 
 ## 4. Run
 ```bash
@@ -41,7 +40,7 @@ Sanity check before you click Create: the bottom of the page should say **1 comm
 ## Common problems
 | Symptom | Cause | Fix |
 |---|---|---|
-| Plain font instead of the pixel font | `res/font.ttf` missing | Step 3 |
+| Plain font instead of the pixel font | your checkout is from before 11 October | `git checkout main && git pull` |
 | `res/graphics` not found | IDE working directory is not the project root | Run config → working directory = project root |
 | `git push` to main rejected | main is protected | Make a branch and open a PR |
 | `.idea/` or `.vscode/` shows in `git status` | You have not pulled the latest `.gitignore` | `git pull` |
