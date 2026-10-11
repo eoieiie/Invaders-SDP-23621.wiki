@@ -15,7 +15,7 @@ git config commit.template .gitmessage.txt
 ```
 
 ## 3. Font (important)
-`res/font.ttf` is not in git (license). **Without it the game shows a white screen.**
+`res/font.ttf` is not in git (license). Without it the game still runs, but text is drawn in a plain default font instead of the pixel font.
 Get `font.ttf` from the pinned message in our Slack channel and put it in `res/`.
 Do not commit it — `.gitignore` already blocks it.
 
@@ -41,7 +41,7 @@ Sanity check before you click Create: the bottom of the page should say **1 comm
 ## Common problems
 | Symptom | Cause | Fix |
 |---|---|---|
-| White screen | `res/font.ttf` missing | Step 3 |
+| Plain font instead of the pixel font | `res/font.ttf` missing | Step 3 |
 | `res/graphics` not found | IDE working directory is not the project root | Run config → working directory = project root |
 | `git push` to main rejected | main is protected | Make a branch and open a PR |
 | `.idea/` or `.vscode/` shows in `git status` | You have not pulled the latest `.gitignore` | `git pull` |

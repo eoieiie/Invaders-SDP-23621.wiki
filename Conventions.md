@@ -5,7 +5,7 @@
 ## Branch
 - `main` is protected. No direct push. PRs only.
 - One feature = one branch: `hello-world/<feature>` (lowercase, hyphens)
-- Delete the branch after merge
+- The branch is deleted automatically after merge
 
 ## Commit
 ```
@@ -26,7 +26,7 @@ Types: `feat` `fix` `refactor` `docs` `test` `ci` `chore` `style`
 - Base = **our fork `main`**. Upstream only when a requirement is done and the leaders' channel knows
 - Merge latest `main` into your branch before asking for review. PRs with conflicts are not reviewed
 - Request 1–2 reviewers, not everyone
-- Squash and merge → delete branch
+- Click **Enable auto-merge** (squash). It merges once approved and CI is green, and the branch is deleted automatically
 - **Upstream PR title:** `type(requirement): subject` — e.g. `feat(main-menu): menu item list and screen shells`. Nine teams share one PR list; the scope says whose it is
 - **Upstream PR body:** template as usual. If it needs another team's PR first, first line is `Depends on: <upstream PR #>`
 
